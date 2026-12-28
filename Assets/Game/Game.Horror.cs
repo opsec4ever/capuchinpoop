@@ -78,12 +78,6 @@ public partial class Game
             e.rotation = Quaternion.Slerp(e.rotation, Quaternion.LookRotation(e.position - head), dt * 0.4f);
     }
 
-    Transform EyeCard(Transform parent, Vector3 pos, float width)
-    {
-        var tex = eyeMat.mainTexture;
-        return Make.Shape(PrimitiveType.Quad, parent, pos, new Vector3(width, width * tex.height / tex.width, 1), eyeMat).transform;
-    }
-
     void StartHell()
     {
         if (!music) { music = gameObject.AddComponent<AudioSource>(); music.clip = horrorSong; music.loop = true; }
