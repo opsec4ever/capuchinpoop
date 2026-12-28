@@ -76,10 +76,10 @@ public static class BuildApk
             Directory.CreateDirectory(PhotonAssetsDir);
             AssetDatabase.Refresh();
             settings = ScriptableObject.CreateInstance<PhotonAppSettings>();
-            settings.AppSettings = new AppSettings();
+            settings.AppSettings = new FusionAppSettings();
             AssetDatabase.CreateAsset(settings, PhotonAssetPath);
         }
-        if (settings.AppSettings == null) settings.AppSettings = new AppSettings();
+        if (settings.AppSettings == null) settings.AppSettings = new FusionAppSettings();
         if (appId.Length > 0)
         {
             settings.AppSettings.AppIdFusion = appId;
