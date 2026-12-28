@@ -132,7 +132,7 @@ public static class BuildScene
                 mats[i] = m;
             }
             r.sharedMaterials = mats;
-            if (solidFilter != null && (r.name.Contains(solidFilter) || r.transform.parent.name.Contains(solidFilter)))
+            if (solidFilter != null && (r.name.Contains(solidFilter) || (r.transform.parent != null && r.transform.parent.name.Contains(solidFilter))))
                 r.gameObject.AddComponent<MeshCollider>().sharedMesh = r.GetComponent<MeshFilter>().sharedMesh;
         }
         map.SetActive(false);
